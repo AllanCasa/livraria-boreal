@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livraria Boreal — Carrinho</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Carrinho e checkout (simulado)</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="index.html">Catálogo</a>
+        <a class="navlink active" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink" href="rastreio.html">Rastreio</a>
+        <a class="navlink" href="contato.html">Contato</a>
+        <a class="navlink" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="index.html">← Continuar comprando</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="panel" style="margin-top:18px">
+    <div class="panelHead">
+      <h2>🛒 Carrinho</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="btnContinue" type="button">Catálogo</button>
+        <button class="btn" id="btnClearCart" type="button">Limpar carrinho</button>
+      </div>
+    </div>
+    <div class="panelBody">
+      <div class="cartList" id="cartList"></div>
+
+      <div class="split" style="margin-top:14px">
+        <div class="panel">
+          <div class="panelHead"><h2>💳 Totais</h2></div>
+          <div class="panelBody">
+            <div class="muted" style="display:flex;justify-content:space-between;margin:6px 0"><span>Subtotal</span><b id="tSubtotal">R$ 0,00</b></div>
+            <div class="muted" style="display:flex;justify-content:space-between;margin:6px 0"><span>Frete (fictício)</span><b id="tShipping">R$ 0,00</b></div>
+            <div class="muted" style="display:flex;justify-content:space-between;margin:6px 0"><span>Desconto</span><b id="tDiscount">R$ 0,00</b></div>
+            <hr style="border:0;border-top:1px solid rgba(227,232,240,.95);margin:10px 0">
+            <div style="display:flex;justify-content:space-between;margin:6px 0;font-size:15px"><span><b>Total</b></span><b id="tTotal">R$ 0,00</b></div>
+            <div class="hint" style="margin-top:10px">Cupom de teste: <b>LIVRO10</b> (10% até R$ 30)</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHead"><h2>✅ Finalizar compra</h2></div>
+          <div class="panelBody">
+            <form class="form" id="checkoutForm">
+              <div class="field">
+                <label>Nome</label>
+                <input required name="name" placeholder="Ex: Ana Silva"/>
+              </div>
+              <div class="field">
+                <label>E-mail</label>
+                <input required type="email" name="email" placeholder="ana@email.com"/>
+              </div>
+              <div class="field full">
+                <label>Endereço</label>
+                <input required name="address" placeholder="Rua Exemplo, 123 — Centro"/>
+              </div>
+              <div class="field">
+                <label>Cidade</label>
+                <input required name="city" placeholder="Três Barras"/>
+              </div>
+              <div class="field">
+                <label>UF</label>
+                <input required name="state" placeholder="SC" maxlength="2"/>
+              </div>
+              <div class="field">
+                <label>CEP</label>
+                <input required name="zip" placeholder="00000-000"/>
+              </div>
+              <div class="field">
+                <label>Cupom</label>
+                <input name="coupon" placeholder="Opcional"/>
+              </div>
+              <div class="field full">
+                <button class="btn primary" type="submit" id="btnPay">Confirmar pagamento (fictício)</button>
+              </div>
+            </form>
+            <div id="checkoutResult" class="notice" style="display:none;margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">Checkout e rastreio são demonstrativos</div>
+  </div>
+</footer>
+
+<script type="module" src="./assets/js/cart.js"></script>
+</body>
+</html>

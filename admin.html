@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livraria Boreal — Admin</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Admin (CRUD local • localStorage)</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="index.html">Catálogo</a>
+        <a class="navlink" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink" href="rastreio.html">Rastreio</a>
+        <a class="navlink" href="contato.html">Contato</a>
+        <a class="navlink active" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="index.html">Ver catálogo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="split" style="margin-top:18px">
+    <div class="panel">
+      <div class="panelHead">
+        <h2>📚 Lista de livros</h2>
+        <div class="hint" id="adminCount">—</div>
+      </div>
+      <div class="panelBody">
+        <div class="field" style="margin-bottom:10px">
+          <label>Buscar (admin)</label>
+          <input id="adminQ" placeholder="ID, título, autor, gênero..."/>
+        </div>
+        <div style="overflow:auto; border:1px solid rgba(227,232,240,.95); border-radius:16px">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Título</th><th>Autor</th><th>Gênero</th><th>Ano</th><th>Preço</th>
+              </tr>
+            </thead>
+            <tbody id="adminBody"></tbody>
+          </table>
+        </div>
+        <div class="notice" style="margin-top:12px">
+          As alterações do Admin são salvas no navegador (localStorage). Para voltar ao catálogo original (JSON), clique em <b>Restaurar padrão</b>.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelHead">
+        <h2>✏️ Editor</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="btnNew" type="button">Novo</button>
+          <button class="btn" id="btnDelete" type="button">Excluir</button>
+          <button class="btn" id="btnReset" type="button">Restaurar padrão</button>
+        </div>
+      </div>
+      <div class="panelBody">
+        <form class="form" id="adminForm">
+          <div class="field">
+            <label>ID</label>
+            <input id="fId" required/>
+          </div>
+          <div class="field">
+            <label>Ano</label>
+            <input id="fYear" type="number" required/>
+          </div>
+          <div class="field full">
+            <label>Título</label>
+            <input id="fTitle" required/>
+          </div>
+          <div class="field full">
+            <label>Autor</label>
+            <input id="fAuthor" required/>
+          </div>
+          <div class="field">
+            <label>Gênero</label>
+            <input id="fGenre" required/>
+          </div>
+          <div class="field">
+            <label>Preço (R$)</label>
+            <input id="fPrice" type="number" step="0.01" required/>
+          </div>
+          <div class="field full">
+            <label>Resumo</label>
+            <textarea id="fSummary" rows="5" required></textarea>
+          </div>
+          <div class="field full">
+            <label>Slug (auto)</label>
+            <input id="fSlug" required/>
+          </div>
+          <div class="field full">
+            <button class="btn primary" type="submit">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">CRUD local • sem servidor</div>
+  </div>
+</footer>
+
+<script type="module" src="./assets/js/admin.js"></script>
+</body>
+</html>

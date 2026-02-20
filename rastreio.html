@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livraria Boreal — Rastreio</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Rastreio fictício de pedidos</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="index.html">Catálogo</a>
+        <a class="navlink" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink active" href="rastreio.html">Rastreio</a>
+        <a class="navlink" href="contato.html">Contato</a>
+        <a class="navlink" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="carrinho.html">Ir ao carrinho</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="panel" style="margin-top:18px">
+    <div class="panelHead">
+      <h2>📦 Rastreio do Pedido</h2>
+      <div class="hint">Exemplo: <b>BRLIVRO-AB12CD34</b></div>
+    </div>
+    <div class="panelBody">
+      <div class="split">
+        <div class="panel">
+          <div class="panelHead"><h2>Consultar</h2></div>
+          <div class="panelBody">
+            <div class="field">
+              <label>Código de rastreio</label>
+              <input id="trackCode" placeholder="BRLIVRO-XXXXXXXX"/>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn primary" id="btnTrack" type="button">Rastrear</button>
+              <button class="btn" id="btnMyLastOrder" type="button">Usar último pedido</button>
+            </div>
+            <div class="notice" style="margin-top:12px">
+              O rastreio é <b>fictício</b> e serve apenas para demonstração.
+              Pedidos ficam salvos no navegador (localStorage).
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHead"><h2>Status</h2></div>
+          <div class="panelBody">
+            <div id="trackResult" class="muted">Digite um código e clique em “Rastrear”.</div>
+            <div class="timeline" id="timeline" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div class="panelHead"><h2>Meus pedidos</h2></div>
+        <div class="panelBody">
+          <div id="ordersList" class="muted">Nenhum pedido ainda.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">Pedidos gerados pelo checkout do carrinho</div>
+  </div>
+</footer>
+
+<script type="module" src="./assets/js/tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livraria Boreal — Catálogo</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Catálogo fictício • 150 livros</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink active" href="index.html">Catálogo</a>
+        <a class="navlink" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink" href="rastreio.html">Rastreio</a>
+        <a class="navlink" href="contato.html">Contato</a>
+        <a class="navlink" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="actions">
+        <div class="search" title="Atalho: /">
+          <span class="icon">🔎</span>
+          <input id="q" type="search" placeholder="Buscar por título, autor, gênero..."/>
+        </div>
+        <button class="btn" id="clearSearch" type="button" title="Limpar">✖</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="heroCard" style="margin-top:18px">
+    <div class="heroLeft">
+      <h2 class="heroTitle">Sua próxima leitura começa aqui.</h2>
+      <p class="heroSub">Modelo completo para e-commerce fictício: catálogo, detalhes do livro, carrinho, checkout e rastreio.</p>
+      <div class="chips">
+        <span class="chip">Cinza + azul claro</span>
+        <span class="chip">Busca & filtros</span>
+        <span class="chip">Carrinho persistente</span>
+        <span class="chip">Admin simples</span>
+      </div>
+    </div>
+    <div class="heroRight">
+      <div class="notice">
+        Dica: pressione <span class="kbd">/</span> para buscar e <span class="kbd">Esc</span> para limpar.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+        <div class="notice"><b id="statBooks">150</b><div class="muted">livros</div></div>
+        <div class="notice"><b id="statGenres">—</b><div class="muted">gêneros</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters">
+      <select class="select" id="genreFilter"></select>
+      <select class="select" id="sortBy">
+        <option value="relevance">Ordenar: Relevância</option>
+        <option value="priceAsc">Preço: menor → maior</option>
+        <option value="priceDesc">Preço: maior → menor</option>
+        <option value="titleAsc">Título: A → Z</option>
+        <option value="titleDesc">Título: Z → A</option>
+        <option value="yearDesc">Ano: mais recente</option>
+        <option value="yearAsc">Ano: mais antigo</option>
+      </select>
+      <select class="select" id="showPerPage">
+        <option value="24">Mostrar: 24</option>
+        <option value="48">Mostrar: 48</option>
+        <option value="150">Mostrar: 150</option>
+      </select>
+    </div>
+    <div class="muted"><span id="resultsInfo">—</span> <span class="hint">• dados fictícios •</span></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">Atalhos: <span class="kbd">/</span> buscar • <span class="kbd">Esc</span> limpar</div>
+  </div>
+</footer>
+
+<script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livraria Boreal — Contato</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Contato (fictício)</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="index.html">Catálogo</a>
+        <a class="navlink" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink" href="rastreio.html">Rastreio</a>
+        <a class="navlink active" href="contato.html">Contato</a>
+        <a class="navlink" href="admin.html">Admin</a>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="index.html">Catálogo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="split" style="margin-top:18px">
+    <div class="panel">
+      <div class="panelHead"><h2>☎️ Proprietário (fictício)</h2></div>
+      <div class="panelBody">
+        <p class="muted" style="margin:0 0 8px">
+          <b>Rafael Boreal</b><br>
+          E-mail: <span class="kbd">rafael.boreal@livrariaboreal.com</span><br>
+          Telefone/WhatsApp: <span class="kbd">(47) 99999-1234</span><br>
+          Endereço: <span class="kbd">Av. Aurora, 1500 — Centro, Três Barras/SC</span>
+        </p>
+        <div class="notice">
+          Este site é um <b>modelo fictício</b> para desenvolvimento e testes.
+          Você pode integrar com back-end real depois.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panelHead"><h2>Enviar mensagem (simulada)</h2></div>
+      <div class="panelBody">
+        <form class="form" id="contactForm">
+          <div class="field">
+            <label>Seu nome</label>
+            <input required name="name" placeholder="Seu nome"/>
+          </div>
+          <div class="field">
+            <label>Seu e-mail</label>
+            <input required type="email" name="email" placeholder="voce@email.com"/>
+          </div>
+          <div class="field full">
+            <label>Mensagem</label>
+            <textarea required name="msg" rows="6" placeholder="Escreva sua mensagem..."></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn primary" type="submit">Enviar (fictício)</button>
+          </div>
+        </form>
+        <div id="contactResult" class="notice" style="display:none;margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">Contatos são de exemplo</div>
+  </div>
+</footer>
+
+<script type="module" src="./assets/js/contact.js"></script>
+</body>
+</html>

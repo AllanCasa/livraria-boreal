@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Livro — Livraria Boreal</title>
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Livraria Boreal</h1>
+          <small>Detalhes do livro</small>
+        </div>
+      </div>
+      <nav>
+        <a class="navlink" href="index.html">Catálogo</a>
+        <a class="navlink" href="carrinho.html">Carrinho <span class="pill" id="cartCount">0</span></a>
+        <a class="navlink" href="rastreio.html">Rastreio</a>
+        <a class="navlink" href="contato.html">Contato</a>
+        <a class="navlink" href="admin.html">Admin</a>
+      </nav>
+      <div class="actions">
+        <a class="btn" href="index.html">← Voltar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="split">
+    <section class="panel">
+      <div class="panelHead"><h2>📘 Informações</h2></div>
+      <div class="panelBody" id="bookInfo" class="muted"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panelHead"><h2>🛒 Comprar</h2></div>
+      <div class="panelBody">
+        <div class="notice" id="buyBox"></div>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" id="addBtn" type="button">Adicionar ao carrinho</button>
+          <a class="btn" href="carrinho.html">Ir para o carrinho</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast"></div>
+<footer class="container">
+  <div class="footerRow">
+    <div>© <span id="yearNow"></span> Livraria Boreal — modelo fictício.</div>
+    <div class="hint">Dica: edite livros em <span class="kbd">Admin</span></div>
+  </div>
+</footer>
+
+<script type="module">
+import { moneyBRL, escapeHtml } from "./assets/js/data.js";
+import { loadCart, saveCart, loadBooksOverride } from "./assets/js/store.js";
+import { toast } from "./assets/js/ui.js";
+
+let BOOKS = [];
+let cart = loadCart();
+
+function updateCartBadge(){
+  const count = Object.values(cart).reduce((a,b)=>a+(Number(b)||0),0);
+  document.getElementById("cartCount").textContent = count;
+}
+
+async function loadBooks(){
+  const override = loadBooksOverride();
+  if(override && Array.isArray(override) && override.length){
+    BOOKS = override; return;
+  }
+  const res = await fetch("./assets/data/books.json");
+  BOOKS = await res.json();
+}
+
+function coverStyleFromId(id){
+  const n = parseInt(id.replace(/\\D/g,""),10) || 1;
+  const a = (n * 37) % 360;
+  const b = (a + 55) % 360;
+  return `linear-gradient(135deg, hsla(${a},70%,75%,.65), hsla(${b},45%,78%,.45))`;
+}
+
+function getSlug(){
+  const u = new URL(location.href);
+  return u.searchParams.get("slug") || "";
+}
+
+function render(book){
+  document.title = `${book.title} — Livraria Boreal`;
+
+  document.getElementById("bookInfo").innerHTML = `
+    <div class="cover" style="background:${coverStyleFromId(book.id)}; border-radius:16px; margin-bottom:12px">
+      <span class="badge">${escapeHtml(book.genre)} • ${book.year}</span>
+      <span class="coverTitle">${escapeHtml(book.id)}</span>
+    </div>
+    <h3 style="margin:0 0 6px">${escapeHtml(book.title)}</h3>
+    <div class="muted" style="margin-bottom:10px">${escapeHtml(book.author)}</div>
+    <p class="summary">${escapeHtml(book.summary)}</p>
+    <div class="notice" style="margin-top:12px">
+      <b>Sinopse estendida (fictícia):</b><br>
+      Nesta obra, os acontecimentos se encadeiam em capítulos curtos e intensos, misturando
+      suspense emocional e decisões difíceis, enquanto o protagonista aprende a ler sinais do passado
+      para construir um futuro possível.
+    </div>
+  `;
+
+  document.getElementById("buyBox").innerHTML = `
+    <b>${moneyBRL(book.price)}</b><br>
+    <span class="muted">Disponível • envio e parcelamento fictícios</span><br>
+    <span class="hint">Código: ${escapeHtml(book.id)} • Gênero: ${escapeHtml(book.genre)}</span>
+  `;
+
+  document.getElementById("addBtn").addEventListener("click", ()=>{
+    cart[book.id] = (cart[book.id]||0)+1;
+    saveCart(cart);
+    updateCartBadge();
+    toast("Adicionado ao carrinho: " + book.id);
+  });
+}
+
+(async function init(){
+  await loadBooks();
+  updateCartBadge();
+  document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+  const slug = getSlug();
+  const book = BOOKS.find(b=>b.slug===slug);
+
+  if(!book){
+    document.getElementById("bookInfo").innerHTML = `<div class="notice">Livro não encontrado.</div>`;
+    document.getElementById("buyBox").textContent = "—";
+    document.getElementById("addBtn").disabled = true;
+    return;
+  }
+  render(book);
+})();
+</script>
+</body>
+</html>
